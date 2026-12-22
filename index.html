@@ -449,20 +449,16 @@
       </div>
       <div id="letterOpen">
         <article class="paper">
-          <h3>親愛的子媛：</h3>
+          <h3>子媛，100 天快樂。</h3>
           <div id="letterBody">
-            <p>100 天快樂。</p>
-            <p>從 9 月 21 日那天開始，我的日子好像悄悄換了顏色。以前覺得很普通的一天，只要有妳在，就變得值得記下來；以前沒什麼好笑的事，只要是跟妳一起，就能笑很久。</p>
-            <p>謝謝妳陪我走過這 100 天。謝謝妳的笑、妳的陪伴，還有妳讓我變成一個更想努力、更想把每一天過好的人。</p>
-            <p>100 天只是一個開始。接下來的 200 天、365 天，還有之後的每一天，我都想牽著妳的手，慢慢走下去。</p>
-            <p>子媛，我喜歡妳。今天是，明天也是。</p>
+            <p>欸，真的過好快。9/21 到現在，居然已經 100 天了。</p>
+            <p>我平常不太會講這種話，所以就直接講：跟你在一起之後，我每天都滿開心的。就算只是聊天、吃東西、拍一堆照片，我也覺得很好玩。照片已經 207 張了，超多。</p>
+            <p>謝謝你陪我這 100 天。之後也要繼續陪我喔，200 天、365 天，我都想跟你一起過。</p>
+            <p>好啦，就這樣。不要笑我寫得很爛。</p>
+            <p>我喜歡你，真的。</p>
           </div>
-          <p class="sign">秉洋<br />2026 . 12 . 29</p>
+          <p class="sign">秉洋<br />2026.12.29</p>
         </article>
-        <div class="letter-tools">
-          <button class="btn small" id="editLetter" type="button">✎ 編輯文字</button>
-          <button class="btn small" id="copyLetter" type="button">複製這封信</button>
-        </div>
       </div>
     </div>
   </div>
@@ -910,27 +906,6 @@ var PHOTOS=[[1,"2026-09-20",1572,1181],[2,"2026-09-20",1572,1181],[3,"2026-09-20
     document.getElementById("letterSealed").style.display = "none";
     document.getElementById("letterOpen").classList.add("show");
     burst(e.clientX, e.clientY, 24);
-  });
-  var editBtn = document.getElementById("editLetter");
-  var letterBody = document.getElementById("letterBody");
-  editBtn.addEventListener("click", function(){
-    var editing = letterBody.getAttribute("contenteditable") === "true";
-    letterBody.setAttribute("contenteditable", editing ? "false" : "true");
-    editBtn.textContent = editing ? "✎ 編輯文字" : "✓ 完成編輯";
-    if (!editing) letterBody.focus();
-  });
-  var copyBtn = document.getElementById("copyLetter");
-  copyBtn.addEventListener("click", function(){
-    var text = "親愛的子媛：\n\n" + letterBody.innerText.trim() + "\n\n秉洋\n2026.12.29";
-    function done(){ copyBtn.textContent = "已複製 ✓"; setTimeout(function(){ copyBtn.textContent = "複製這封信"; }, 2000); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ copyBtn.textContent = "複製失敗，請手動選取"; });
-    } else {
-      var ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (err) { copyBtn.textContent = "複製失敗，請手動選取"; }
-      ta.remove();
-    }
   });
 })();
 </script>
